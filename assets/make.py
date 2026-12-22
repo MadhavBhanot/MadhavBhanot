@@ -1,5 +1,5 @@
 """Draws the cards in the README. Change the words at the bottom, then: pip install fonttools && python assets/make.py
-Text becomes outlines, because an SVG on GitHub can't load fonts. Needs Georgia (comes with Windows)."""
+Text becomes outlines, because an SVG on GitHub can't load fonts."""
 import math, os, random
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -12,13 +12,10 @@ class Face:
         self.cmap, self.gs, self.upm = self.f.getBestCmap(), self.f.getGlyphSet(), self.f["head"].unitsPerEm
     def width(self, s, size): return sum(self.gs[self.cmap[ord(c)]].width for c in s) * size / self.upm
 
-SCRIPT = Face(os.path.join(HERE, "pinyon.ttf"), "s")
-SERIF = Face("C:/Windows/Fonts/georgiai.ttf", "g")
-ROMAN = Face("C:/Windows/Fonts/georgia.ttf", "r")
+FONT = Face(os.path.join(HERE, "marcellus.ttf"), "m")  # the script is only for the name in header.svg
 
 # header.svg's colours, dark to light. Everything here uses only these.
 NIGHT, BLUE, SKY, ICE, WHITE = "#0d1528", "#28508f", "#6ea6e6", "#d6edff", "#f7f3ec"
-INKY = f'stroke="{WHITE}" stroke-width="16"'  # as thick as the name in header.svg
 GAP = 12
 
 class Slice:
@@ -28,8 +25,8 @@ class Slice:
         self.defs, self.css, self.body = {}, [], []
         random.seed(name)
     def add(self, s): self.body.append(s)
-    def text(self, s, x, y, size, face=SERIF, fill=ICE, anchor="start", extra=""):
-        w = face.width(s, size); x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
+    def text(self, s, x, y, size, fill=ICE, anchor="start", extra=""):
+        face = FONT; w = face.width(s, size); x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
         assert self.x + 6 <= x and x + w <= self.x + self.w - 6, f"{self.name}: '{s}' spans {x:.0f} to {x + w:.0f}"
         k, pen, out = size / face.upm, 0, []
         for c in s:
@@ -114,12 +111,12 @@ def movies(c, x):
     c.add(f'</g></g><rect x="{x-84}" y="{LINE-46}" width="168" height="92" rx="9" {STROKE}/>')
 
 def project(i, name, draw, what, made_of):
-    c = Slice("work-" + name.lower(), 362, f"{name}. {what}. {made_of}.", i * 240, 240); x = i * 240 + 120
+    c = Slice("project-" + name.lower(), 362, f"{name}. {what}. {made_of}.", i * 240, 240); x = i * 240 + 120
     # one soft light behind all five, the same in every slice, and still, so the joins can't show
     c.add(f'<g filter="url(#b)" fill="{BLUE}"><ellipse cx="600" cy="{LINE}" rx="560" ry="44" opacity=".75"/><ellipse cx="600" cy="{LINE}" rx="250" ry="62" fill="{SKY}" opacity=".28"/></g>')
     draw(c, x)
-    c.text(name, x, 270, 52, SCRIPT, WHITE, "middle", INKY)
-    c.text(what, x, 312, 19, anchor="middle"); c.text(made_of, x, 337, 17, fill=SKY, anchor="middle")
+    c.text(name, x, 276, 38, WHITE, "middle")
+    c.text(what, x, 309, 19.5, anchor="middle"); c.text(made_of, x, 335, 17, fill=SKY, anchor="middle")
     c.save()
 
 for i, p in enumerate([
@@ -132,15 +129,15 @@ for i, p in enumerate([
 
 # --- work experience ---------------------------------------------------------
 def jobs(rows):
-    c = Slice("jobs", 262, "Work experience. " + ". ".join(f"{r[1]}, {r[0]}, {r[2]}, {r[3]}" for r in rows))
+    c = Slice("work", 262, "Work experience. " + ". ".join(f"{r[1]}, {r[0]}, {r[2]}, {r[3]}" for r in rows))
     c.css.append(".p{animation:spin 60s linear infinite}")
     e = "".join(f'<ellipse cy="-110" rx="46" ry="110" transform="rotate({a})"/>' for a in range(0, 360, 60))
     c.add(f'<g transform="translate(600 137)" opacity=".7"><g class="p" fill="{BLUE}" filter="url(#b)">{e}<circle r="52" fill="{SKY}" opacity=".55"/></g></g>')
     for x, (firm, role, where, when, lines) in zip([64, 660], rows):
-        c.text(firm, x, 96, 74, SCRIPT, WHITE, extra=INKY)
-        c.text(role, x + 2, 142, 25, ROMAN, WHITE)
-        c.text(f"{where}. {when}", x + 2, 170, 19, fill=SKY)
-        for i, l in enumerate(lines): c.text(l, x + 2, 205 + i * 27, 19.5, ROMAN)
+        c.text(firm, x, 88, 54, WHITE)
+        c.text(role, x + 2, 132, 26, WHITE)
+        c.text(f"{where}. {when}", x + 2, 161, 19.5, fill=SKY)
+        for i, l in enumerate(lines): c.text(l, x + 2, 201 + i * 28, 20)
     c.save()
 
 jobs([
@@ -152,7 +149,7 @@ jobs([
 
 # --- open source: a main line with a branch merging in at each pull request --
 def merged(i, name, what):
-    c = Slice("oss-" + name, 84, f"Merged into {name}: {what}", i * 600, 600); x, y = i * 600 + 64, 48
+    c = Slice("merged-" + name, 84, f"Merged into {name}: {what}", i * 600, 600); x, y = i * 600 + 64, 48
     c.add(f'<g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M{x} {y+9}H{x+58}" stroke="{ICE}"/><path d="M{x+5} {y+9}C{x+20} {y+9} {x+14} {y-11} {x+27} {y-11}S{x+36} {y+9} {x+50} {y+9}" stroke="{SKY}"/></g><circle cx="{x+27}" cy="{y-11}" r="4" fill="{SKY}"/><circle cx="{x+50}" cy="{y+9}" r="5" fill="{WHITE}"/>')
     end = c.text(f"Merged into {name}", x + 78, y + 7, 22, fill=WHITE)
     c.text(what, end + 16, y + 7, 18, fill=SKY)
