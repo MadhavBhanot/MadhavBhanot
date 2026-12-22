@@ -1,81 +1,45 @@
-<div align="center">
-
-  <img src="https://i.pinimg.com/originals/d7/ad/6a/d7ad6a4a5d099b244d289e67272845d4.gif" alt="Sacred Geometry" width="250"/>
-
-  <h1>
-    <a href="https://github.com/MadhavBhanot">
-      <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=30&pause=1000&color=FFC300&background=00000000&center=true&vCenter=true&width=435&lines=Namaste%2C+I'm+Madhav;Full-Stack+Developer;Code+as+a+Craft" alt="Typing SVG" />
-    </a>
-  </h1>
-  
-  <p align="center">
-    <em>
-        A developer from <b>India</b>, blending modern technology with timeless principles.
-    </em>
-  </p>
-
-</div>
+<a href="https://madhavbhanot.vercel.app/?utm_source=github"><img src="assets/header.svg" width="100%" alt="Madhav Singh Bhanot. I build AI products end to end." /></a>
 
 <p align="center">
-  <img src="https://media.tenor.com/L4TS9gWdazMAAAAC/gold-line.gif" width="100%" />
+  AI full-stack engineer in Mumbai. Open to work, relocation and remote.<br /><br />
+  <a href="https://madhavbhanot.vercel.app/?utm_source=github"><b>Portfolio</b></a> ·
+  <a href="https://madhavbhanot.vercel.app/Madhav-Bhanot-Resume.pdf">Resume</a> ·
+  <a href="https://linkedin.com/in/madhavbhanot">LinkedIn</a> ·
+  <a href="mailto:mdhvbhanot@gmail.com">Say hi</a>
 </p>
 
-### 🛠️ My Tech Stack
-<p align="center">
-  <em>My toolkit for building and deploying applications.</em>
-</p>
+### Things I've built
 
-<p align="center">
-  <strong>Languages</strong><br/><br/>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,ts,java,python,html,css,mysql" alt="Languages"/>
-  </a>
-</p>
+<a href="https://gaminai-alpha.vercel.app"><img src="assets/gaminai.svg" width="100%" alt="Gaminai. Ask it anything. It answers with its sources showing. Built with React, Express, pgvector, Vercel AI SDK and MCP." /></a>
 
-<p align="center">
-  <strong>Frameworks & Libraries</strong><br/><br/>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,express,spring,tailwind,framer" alt="Frameworks & Libraries"/>
-  </a>
-</p>
+<a href="https://madhavbhanot.vercel.app/?utm_source=github#work"><img src="assets/swar.svg" width="100%" alt="Swar. Hold a key, speak, and the words land in whatever app you're in. Built with Rust, egui and ONNX. Runs on your own PC." /></a>
+
+<a href="https://pro-scape.vercel.app"><img src="assets/proscape.svg" width="100%" alt="ProScape. A focus workspace that keeps working when the internet doesn't. Built with React 19, IndexedDB, Express 5 and OAuth." /></a>
+
+<a href="https://runaway-jade.vercel.app"><img src="assets/runaway.svg" width="100%" alt="RunAway. A sketchbook where a stickman runs through the rain. Built with Canvas 2D and Web Audio, with zero dependencies." /></a>
+
+<a href="https://madsreccoms.netlify.app"><img src="assets/movies.svg" width="100%" alt="Movie Recommender. Something to watch tonight. Built with React, Python and the TMDB API." /></a>
 
 <p align="center">
-  <strong>Databases</strong><br/><br/>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=mongodb,firebase" alt="Databases"/>
-  </a>
+  Read the code:
+  <a href="https://github.com/MadhavBhanot/Gamanai">Gaminai</a> ·
+  <a href="https://github.com/MadhavBhanot/ProScape">ProScape</a> ·
+  <a href="https://github.com/MadhavBhanot/RunAway">RunAway</a> ·
+  <a href="https://github.com/MadhavBhanot/Movie-Reccomender-System">Movie Recommender</a>
 </p>
+
+### Merged into open source
+
+<a href="https://github.com/semantica-agi/semantica/pull/2219"><img src="assets/semantica.svg" width="100%" alt="Merged pull request in semantica: security tests now skip, not fail, when FastAPI isn't installed." /></a>
+
+<a href="https://github.com/lingdojo/kana-dojo/pull/28654"><img src="assets/kanadojo.svg" width="100%" alt="Merged pull request in kana-dojo: a new community theme for a place to learn Japanese." /></a>
+
+### Where I've worked
+
+<img src="assets/experience.svg" width="100%" alt="Full-stack and React developer at Innate AI, Helsinki, remote, July to October 2025. Junior full-stack developer at Krishlabs, Bangalore, November 2024 to April 2025." />
 
 <p align="center">
-  <strong>Cloud & DevOps</strong><br/><br/>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=aws,git,docker" alt="Cloud & DevOps"/>
-  </a>
-  <img src="https://img.shields.io/badge/REST_APIs-000000?style=for-the-badge&logo=api&logoColor=white" alt="REST APIs"/>
+  <br />
+  "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन"<br />
+  <sub>You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.<br />Bhagavad Gita</sub>
 </p>
-
-<p align="center">
-  <strong>Developer Tools</strong><br/><br/>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=vscode,postman,netlify,jira" alt="Developer Tools"/>
-  </a>
-</p>
-
-
-<p align="center">
-  <img src="https://media.tenor.com/L4TS9gWdazMAAAAC/gold-line.gif" width="100%" />
-</p>
-
-<div align="center">
-  <h3>
-    <samp>
-        <b>
-            "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन"
-            <br>
-            (You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.)
-            <br>
-            - Bhagavad Gita
-        </b>
-    </samp>
-  </h3>
-</div>
