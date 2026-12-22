@@ -51,7 +51,7 @@ class Card:
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.label}"><style>{css}</style>'
                f'<defs><clipPath id="c"><rect {box} rx="20"/></clipPath><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>{d}</defs>'
                f'<g clip-path="url(#c)"><rect {box} fill="{NIGHT}"/>{"".join(self.body)}</g></svg>')
-        open(os.path.join(HERE, self.name + ".svg"), "w", encoding="utf8", newline="\n").write(svg)
+        open(os.path.join(HERE, f"tile-{self.name}.svg"), "w", encoding="utf8", newline="\n").write(svg)
         print(f"{self.name:10} {len(svg)//1024} KB")
 
 # --- one drawing per project, each centred on 0,0 ----------------------------
